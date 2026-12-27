@@ -1,3 +1,14 @@
+<h3>v2.8.2.233.0</h3>
+
+<ul>
+  <li>fix: make Groovy / Maven / Gradle plugin dependencies optional and declare Kotlin K2 compatibility (<code>supportsKotlinPluginMode</code>)</li>
+  <li>fix: resolve Groovy JSR-223 script engine across IntelliJ IDEA 2023.3 - 2026.2+ classloaders (including <code>com.intellij.groovy.scripting</code>)</li>
+  <li>fix: exclude IDE-provided libraries (<code>kotlin-stdlib</code>, <code>kotlin-reflect</code>, <code>slf4j-api</code>, <code>org.intellij.markdown</code>) from plugin zip to avoid classloader conflicts</li>
+  <li>fix: fix Micronaut <code>@Controller</code> detection regression, <code>SimpleMicronautRequestClassExporter</code> condition, and register <code>YapiMicronautRequestClassExporter</code></li>
+  <li>fix: fix <code>MavenHelper</code> (IDEA 2026.1+) and <code>EasyIcons</code> (IDEA 2024.1+) binary compatibility, and declare incompatibility with <code>easy-api</code></li>
+</ul>
+
+<hr/>
 <a href="https://github.com/tangcent/easy-yapi/releases/tag/v2.8.1">v2.8.1(2025-04-17)</a><br>
 <a href="https://github.com/tangcent/easy-yapi/blob/master/IDEA_CHANGELOG.md">Full Changelog</a>
 

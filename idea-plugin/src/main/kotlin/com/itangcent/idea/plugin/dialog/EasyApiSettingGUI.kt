@@ -192,10 +192,10 @@ class EasyApiSettingGUI : AbstractEasyApiSettingGUI() {
         SwingUtils.immersed(this.postmanWorkSpaceRefreshButton!!)
 
         postmanJson5FormatTypeComboBox!!.model =
-            DefaultComboBoxModel(PostmanJson5FormatType.entries.mapToTypedArray { it.name })
+            DefaultComboBoxModel(PostmanJson5FormatType.values().mapToTypedArray { it.name })
 
         postmanExportModeComboBox!!.model =
-            DefaultComboBoxModel(PostmanExportMode.entries.mapToTypedArray { it.name })
+            DefaultComboBoxModel(PostmanExportMode.values().mapToTypedArray { it.name })
 
         this.postmanTokenTextField!!.onTextChange {
             postmanWorkSpaceRefreshButton!!.isVisible = it.notNullOrBlank()
@@ -240,19 +240,19 @@ class EasyApiSettingGUI : AbstractEasyApiSettingGUI() {
         }
 
         yapiExportModeComboBox!!.model =
-            DefaultComboBoxModel(YapiExportMode.entries.mapToTypedArray { it.name })
+            DefaultComboBoxModel(YapiExportMode.values().mapToTypedArray { it.name })
 
-        logLevelComboBox!!.model = DefaultComboBoxModel(CommonSettingsHelper.VerbosityLevel.entries.toTypedArray())
+        logLevelComboBox!!.model = DefaultComboBoxModel(CommonSettingsHelper.VerbosityLevel.values())
 
-        loggerConsoleTypeComboBox!!.model = DefaultComboBoxModel(CommonSettingsHelper.LoggerConsoleType.entries.toTypedArray())
+        loggerConsoleTypeComboBox!!.model = DefaultComboBoxModel(CommonSettingsHelper.LoggerConsoleType.values())
 
         outputCharsetComboBox!!.model = DefaultComboBoxModel(Charsets.SUPPORTED_CHARSETS)
 
         markdownFormatTypeComboBox!!.model =
-            DefaultComboBoxModel(MarkdownFormatType.entries.mapToTypedArray { it.name })
+            DefaultComboBoxModel(MarkdownFormatType.values().mapToTypedArray { it.name })
 
         httpClientComboBox!!.model =
-            DefaultComboBoxModel(HttpClientType.entries.mapToTypedArray { it.value })
+            DefaultComboBoxModel(HttpClientType.values().mapToTypedArray { it.value })
 
         //endregion general-----------------------------------------------------
     }

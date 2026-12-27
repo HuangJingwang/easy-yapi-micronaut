@@ -16,21 +16,21 @@
 
 当前分支已支持以下 Micronaut 常用注解：
 
-- `@Controller`
+- `@Controller`（含自定义元注解组合 `@Controller`）
 - `@Get`
 - `@Post`
 - `@Put`
 - `@Delete`
 - `@Patch`
 - `@PathVariable`
+- `@QueryValue`
 - `@Header`
 - `@Body`
 
 后续可继续完善的方向：
 
-- `@QueryValue`
-- Micronaut 自定义组合注解和更多参数绑定场景
-- 更完整的测试用例覆盖
+- 更多 Micronaut 参数绑定与内容协商场景
+- 更完整的集成测试用例覆盖
 
 ## 支持范围
 

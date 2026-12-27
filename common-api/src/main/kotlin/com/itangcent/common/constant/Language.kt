@@ -29,7 +29,7 @@ enum class Language(val code: String, val displayName: String) {
          * @return The Language enum value or null if not found
          */
         fun fromCode(code: String?): Language? {
-            return entries.find { it.code == code }
+            return values().find { it.code == code }
         }
 
         /**

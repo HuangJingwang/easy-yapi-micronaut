@@ -41,7 +41,7 @@ enum class AIProvider(val displayName: String, val models: List<AIModel>) {
          * Get AIProvider by its display name (case-insensitive)
          */
         fun fromDisplayName(name: String?): AIProvider? {
-            return entries.find { it.displayName.equals(name, ignoreCase = true) }
+            return values().find { it.displayName.equals(name, ignoreCase = true) }
         }
 
         /**

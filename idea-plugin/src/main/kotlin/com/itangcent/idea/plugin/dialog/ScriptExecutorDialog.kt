@@ -43,7 +43,7 @@ import java.awt.event.WindowEvent
 import java.util.*
 import java.util.Timer
 import java.util.concurrent.atomic.AtomicLong
-import javax.script.ScriptEngineManager
+import com.itangcent.idea.plugin.rule.ScriptEngineResolver
 import javax.swing.*
 import javax.swing.event.ListDataEvent
 import javax.swing.event.ListDataListener
@@ -553,8 +553,7 @@ class ScriptExecutorDialog : ContextDialog() {
         abstract fun scriptType(): String
 
         override fun checkSupport(): Boolean {
-            val manager = ScriptEngineManager()
-            return manager.getEngineByName(scriptType()) != null
+            return ScriptEngineResolver.findEngine(scriptType(), javaClass.classLoader) != null
         }
     }
 

@@ -23,15 +23,21 @@ object MavenHelper {
      * @return MavenIdData if found, null otherwise.
      */
     fun getMavenId(psiClass: PsiClass): MavenIdData? {
-        return safe {
+        return try {
             getMavenIdByMaven(psiClass)
-        } ?: safe {
+        } catch (_: Throwable) {
+            null
+        } ?: try {
             getMavenIdByGradle(psiClass)
+        } catch (_: Throwable) {
+            null
         }
     }
 
     /**
      * Retrieves the Maven ID of a PsiClass using Maven.
+     * Uses reflection to access MavenId to avoid binary incompatibility
+     * with newer IntelliJ versions where MavenId class may be in a different classloader.
      *
      * @param psiClass the PsiClass for which the Maven ID is to be retrieved.
      * @return MavenIdData if found, null otherwise.
@@ -43,11 +49,14 @@ object MavenHelper {
 
         val mavenProjectsManager = MavenProjectsManager.getInstance(project)
         val mavenProject = mavenProjectsManager.findProject(module) ?: return null
-        val mavenId = mavenProject.mavenId
+        val mavenId = mavenProject.javaClass.getMethod("getMavenId").invoke(mavenProject) ?: return null
+        val groupId = mavenId.javaClass.getMethod("getGroupId").invoke(mavenId) as? String ?: return null
+        val artifactId = mavenId.javaClass.getMethod("getArtifactId").invoke(mavenId) as? String ?: return null
+        val version = mavenId.javaClass.getMethod("getVersion").invoke(mavenId) as? String ?: return null
         return MavenIdData(
-            groupId = mavenId.groupId!!,
-            artifactId = mavenId.artifactId!!,
-            version = mavenId.version!!
+            groupId = groupId,
+            artifactId = artifactId,
+            version = version
         )
     }
 

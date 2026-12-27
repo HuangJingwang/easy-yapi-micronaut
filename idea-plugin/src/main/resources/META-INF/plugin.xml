@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.itangcent.idea.plugin.easy-yapi</id>
     <name>EasyYapi</name>
-    <version>2.0.1.213</version>
+    <version>2.8.2.233.0</version>
     <vendor email="pentatangcent@gmail.com" url="https://github.com/tangcent">Tangcent</vendor>
 
     <description><![CDATA[ Description will be added by gradle build]]></description>
@@ -9,7 +9,7 @@
     <category>Web</category>
 
     <!-- please see http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/build_number_ranges.html for description -->
-    <idea-version since-build="233.0"/>
+    <idea-version since-build="233"/>
 
     <!--for compatible-->
     <!--<idea-version since-build="173.0" until-build="183.0"/>-->
@@ -18,6 +18,7 @@
     </change-notes>
 
     <!--This plugin will support IntelliJ IDEA Community and Ultimate Only before v2.0.0-->
+    <depends>com.intellij.modules.platform</depends>
 
     <depends optional="true" config-file="easy-yapi-java.xml">com.intellij.modules.java</depends>
     <!--it will cause 【Optional dependency declaration on 'com.intellij.modules.idea' should specify "config-file"】-->
@@ -25,11 +26,21 @@
 
     <depends optional="true" config-file="easy-api-kotlin.xml">org.jetbrains.kotlin</depends>
     <depends optional="true" config-file="easy-api-scala.xml">org.intellij.scala</depends>
-    <depends>org.intellij.groovy</depends>
+    <depends optional="true" config-file="easy-api-groovy.xml">org.intellij.groovy</depends>
+    <depends optional="true" config-file="easy-api-groovy-scripting.xml">com.intellij.groovy.scripting</depends>
+    <depends optional="true" config-file="easy-api-maven.xml">org.jetbrains.idea.maven</depends>
+    <depends optional="true" config-file="easy-api-gradle.xml">com.intellij.gradle</depends>
+
+    <!-- EasyYapi is a superset of EasyApi. They share the same action IDs, so they cannot coexist. -->
+    <incompatible-with>com.itangcent.idea.plugin.easy-api</incompatible-with>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK2="true"/>
+    </extensions>
 
     <extensions defaultExtensionNs="com.intellij">
         <!-- Add the tool window extension -->
-        <toolWindow id="API Dashboard" 
+        <toolWindow id="API Dashboard"
                    secondary="true"
                    icon="AllIcons.Toolwindows.ToolWindowRun"
                    anchor="right"

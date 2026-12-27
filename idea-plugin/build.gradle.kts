@@ -27,7 +27,10 @@ repositories {
 
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-    kotlinOptions.jvmTarget = "17"
+    kotlinOptions {
+        jvmTarget = "17"
+        apiVersion = "1.8"
+    }
 }
 tasks.withType<JavaCompile> {
     options.release.set(17)
@@ -97,7 +100,10 @@ dependencies {
         exclude("com.google.guava", "guava")
     }
 
-    implementation("org.jetbrains.kotlin:kotlin-reflect:${properties["kotlin_version"]}")
+    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:${properties["kotlin_version"]}")
+    compileOnly("org.jetbrains.kotlin:kotlin-reflect:${properties["kotlin_version"]}")
+    testImplementation("org.jetbrains.kotlin:kotlin-stdlib:${properties["kotlin_version"]}")
+    testImplementation("org.jetbrains.kotlin:kotlin-reflect:${properties["kotlin_version"]}")
 
     // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
     implementation("com.fasterxml.jackson.core:jackson-databind:2.12.2")
@@ -129,6 +135,19 @@ dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:${properties["kotlin_version"]}")
 }
 
+configurations.named("runtimeClasspath") {
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-common")
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-reflect")
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-test-common")
+    exclude(group = "org.slf4j", module = "slf4j-api")
+    exclude(group = "org.jetbrains", module = "annotations")
+    exclude(group = "org.jetbrains", module = "markdown")
+    exclude(group = "org.jetbrains", module = "markdown-jvm")
+}
+
 tasks.getByName<Test>("test") {
     useJUnitPlatform()
 }
@@ -138,7 +157,7 @@ intellij {
     type.set("IC")
     pluginName.set("easy-yapi")
     sandboxDir.set("idea-sandbox")
-    plugins.set(listOf("java", "maven", "gradle", "org.intellij.groovy"))
+    plugins.set(listOf("java", "maven", "gradle"))
 }
 
 tasks {

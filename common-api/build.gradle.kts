@@ -9,9 +9,13 @@ repositories {
 
 dependencies {
 
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:${properties["kotlin_version"]}")
+    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:${properties["kotlin_version"]}")
+    compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8:${properties["kotlin_version"]}")
+    compileOnly("org.jetbrains.kotlin:kotlin-reflect:${properties["kotlin_version"]}")
 
-    implementation("org.jetbrains.kotlin:kotlin-reflect:${properties["kotlin_version"]}")
+    testImplementation("org.jetbrains.kotlin:kotlin-stdlib:${properties["kotlin_version"]}")
+    testImplementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:${properties["kotlin_version"]}")
+    testImplementation("org.jetbrains.kotlin:kotlin-reflect:${properties["kotlin_version"]}")
 
     implementation("com.itangcent:commons:${properties["itangcent_intellij_version"]}") {
         exclude("com.google.inject")
@@ -57,6 +61,7 @@ tasks.getByName<Test>("test") {
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
     kotlinOptions {
         jvmTarget = "17"
+        apiVersion = "1.8"
     }
 }
 

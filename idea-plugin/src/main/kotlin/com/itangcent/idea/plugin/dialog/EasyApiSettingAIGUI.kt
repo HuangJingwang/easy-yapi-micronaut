@@ -43,7 +43,7 @@ class EasyApiSettingAIGUI : AbstractEasyApiSettingGUI() {
     private var lastSelectedAIProvider: AIProvider? = null
 
     // List of supported languages for translation
-    private val supportedLanguages = Language.entries
+    private val supportedLanguages = Language.values().toList()
 
     @Inject
     private lateinit var actionContext: ActionContext
@@ -61,7 +61,7 @@ class EasyApiSettingAIGUI : AbstractEasyApiSettingGUI() {
 
     private fun setupAIProviderComboBox() {
         // Initialize the AIProvider combo box with display names
-        val displayNames = AIProvider.entries.map { it.displayName }
+        val displayNames = AIProvider.values().map { it.displayName }
         aiProviderComboBox?.model = DefaultComboBoxModel(displayNames.toTypedArray())
 
         aiProviderComboBox?.addActionListener {
@@ -215,7 +215,7 @@ class EasyApiSettingAIGUI : AbstractEasyApiSettingGUI() {
      * Find AIProvider by its display name
      */
     private fun findAIProviderByDisplayName(displayName: String?): AIProvider? {
-        return AIProvider.entries.find { it.displayName == displayName }
+        return AIProvider.values().find { it.displayName == displayName }
     }
 
     /**

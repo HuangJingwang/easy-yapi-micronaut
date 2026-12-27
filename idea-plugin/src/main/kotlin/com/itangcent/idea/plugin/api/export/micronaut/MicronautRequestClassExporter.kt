@@ -127,10 +127,9 @@ open class MicronautRequestClassExporter : RequestClassExporter() {
         //path
         val pathVariableAnn = findPathVariable(parameterExportContext.psi())
         if (pathVariableAnn != null) {
-            logger.warn("pathVariable is not supported in micronaut", )
-            var pathName = pathVariableAnn["value"]?.toString()
+            var pathName = pathVariableAnn.any("value", "name")?.toString()
 
-            if (pathName == null) {
+            if (pathName.isNullOrEmpty()) {
                 pathName = parameterExportContext.name()
             } else {
                 parameterExportContext.setResolvedName(pathName)
@@ -144,9 +143,9 @@ open class MicronautRequestClassExporter : RequestClassExporter() {
         val cookieValueAnn = findCookieValue(parameterExportContext.psi())
         if (cookieValueAnn != null) {
 
-            var cookieName = cookieValueAnn["value"]?.toString()
+            var cookieName = cookieValueAnn.any("value", "name")?.toString()
 
-            if (cookieName == null) {
+            if (cookieName.isNullOrEmpty()) {
                 cookieName = parameterExportContext.name()
             } else {
                 parameterExportContext.setResolvedName(cookieName)
@@ -182,6 +181,16 @@ open class MicronautRequestClassExporter : RequestClassExporter() {
 
         //form/body/query
         var paramType: String? = parameterExportContext.searchExt("paramType")
+
+        val queryValueAnn = findQueryValue(parameterExportContext.psi())
+        if (queryValueAnn != null) {
+            queryValueAnn.any("value", "name")?.toString()?.takeIf { it.isNotBlank() }?.let {
+                parameterExportContext.setResolvedName(it)
+            }
+            parameterExportContext.setRequired(findRequired(queryValueAnn))
+            findDefaultValue(queryValueAnn)?.let { parameterExportContext.setDefaultVal(it) }
+            paramType = "query"
+        }
 
         val readParamDefaultValue = readParamDefaultValue(parameterExportContext.element())
 
@@ -316,7 +325,7 @@ open class MicronautRequestClassExporter : RequestClassExporter() {
     //region process spring annotation-------------------------------------------------------------------
 
     protected fun findHttpPath(requestMappingAnn: Map<String, Any?>?): URL {
-        return when (val path = requestMappingAnn?.any("path", "value")) {
+        return when (val path = requestMappingAnn?.any("path", "value", "uri", "uris")) {
             null -> URL.nil()
             is Array<*> -> URL.of(path.mapNotNull { it?.toString() })
             else -> URL.of(path.toString())
@@ -505,6 +514,10 @@ open class MicronautRequestClassExporter : RequestClassExporter() {
 
     protected fun findCookieValue(parameter: PsiParameter): Map<String, Any?>? {
         return annotationHelper.findAnnMap(parameter, MicronautClassName.COOKIE_VALUE_ANNOTATION)
+    }
+
+    protected fun findQueryValue(parameter: PsiParameter): Map<String, Any?>? {
+        return annotationHelper.findAnnMap(parameter, MicronautClassName.QUERY_VALUE_ANNOTATION)
     }
 
     protected fun findRequired(annMap: Map<String, Any?>): Boolean {

@@ -48,8 +48,7 @@ abstract class StandardJdkRuleParser : ScriptRuleParser() {
     protected abstract fun scriptType(): String
 
     private fun buildScriptEngine(): ScriptEngine? {
-        val manager = ScriptEngineManager(javaClass.classLoader)
-        return manager.getEngineByName(scriptType())
+        return ScriptEngineResolver.findEngine(scriptType(), javaClass.classLoader)
     }
 
     override fun getScriptEngine(): ScriptEngine {

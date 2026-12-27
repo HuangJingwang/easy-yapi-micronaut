@@ -242,7 +242,6 @@ open class ClassApiExporterHelper {
                 }
             } else {
                 val classQualifiedName = actionContext.callInReadUI { psiClass.qualifiedName }
-                System.out.println("### SYSTEM OUT: $classQualifiedName")  // 一定能看到
                 LOG.info("Processing API for class: $classQualifiedName")
                 actionContext.withBoundary {
                     classExporter.export(psiClass) { handle(it) }

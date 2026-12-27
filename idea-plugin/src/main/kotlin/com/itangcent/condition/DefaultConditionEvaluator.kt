@@ -37,15 +37,8 @@ class DefaultConditionEvaluator : ConditionEvaluator {
     private val conditionBeanCache = ConcurrentHashMap<KClass<*>, Condition>()
 
     override fun matches(actionContext: ActionContext, beanClass: KClass<*>): Boolean {
-//        return resolvedConditions.computeIfAbsent(beanClass) {
-//            resolveCondition(it)
-//        }.all { it.matches(actionContext, beanClass) }
         val conditions = resolvedConditions.computeIfAbsent(beanClass) {
             resolveCondition(it)
-        }
-        for (condition in conditions) {
-            val result = condition.matches(actionContext, beanClass)
-//            logger.info("Condition ${condition::class.simpleName} for ${beanClass.simpleName}: $result")
         }
         return conditions.all { it.matches(actionContext, beanClass) }
     }

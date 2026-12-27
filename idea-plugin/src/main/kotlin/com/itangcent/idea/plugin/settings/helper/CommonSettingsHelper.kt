@@ -52,7 +52,7 @@ class CommonSettingsHelper {
         companion object {
 
             fun toLevel(level: Int): VerbosityLevel {
-                return VerbosityLevel.entries.firstOrNull { it.level == level } ?: NORMAL
+                return VerbosityLevel.values().firstOrNull { it.level == level } ?: NORMAL
             }
         }
     }

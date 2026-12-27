@@ -2,10 +2,10 @@ package com.itangcent.idea.plugin.api.export.micronaut
 
 import com.google.inject.Inject
 import com.google.inject.Singleton
-import com.intellij.openapi.diagnostic.logger
 import com.intellij.psi.PsiClass
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiMethod
+import com.itangcent.common.logger.traceError
 import com.itangcent.common.model.Request
 import com.itangcent.idea.condition.annotation.ConditionOnClass
 import com.itangcent.idea.plugin.api.ClassApiExporterHelper
@@ -26,8 +26,9 @@ import kotlin.reflect.KClass
  * processing only essential information from Micronaut controllers.
  */
 @Singleton
-@ConditionOnSimple(value = false)
-@ConditionOnClass("io.micronaut.http.annotation.Controller")
+@ConditionOnSimple
+@ConditionOnClass(MicronautClassName.MICRONAUT_CONTROLLER_ANNOTATION)
+@ConditionOnDoc("request")
 open class SimpleMicronautRequestClassExporter : ClassExporter {
 
     @Inject
@@ -83,7 +84,7 @@ open class SimpleMicronautRequestClassExporter : ClassExporter {
                 }
             }
         } catch (e: Exception) {
-            // swallow errors to avoid breaking export pipeline
+            logger.traceError(e)
         }
         return true
     }
@@ -103,6 +104,8 @@ open class SimpleMicronautRequestClassExporter : ClassExporter {
         docHandle: DocHandle
     ) {
         actionContext.checkStatus()
+        findRequestMappingInAnn(method) ?: return
+
         val request = Request()
         request.resource = PsiMethodResource(method, psiClass)
         request.name = apiHelper.nameOfApi(method)

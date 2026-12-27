@@ -11,9 +11,9 @@ import com.itangcent.intellij.extend.lazyBean
 import com.itangcent.intellij.extend.toPrettyString
 import com.itangcent.intellij.logger.Logger
 import com.itangcent.intellij.util.forEachValid
+import com.itangcent.idea.plugin.rule.ScriptEngineResolver
 import javax.script.ScriptContext
 import javax.script.ScriptEngine
-import javax.script.ScriptEngineManager
 import javax.script.SimpleScriptContext
 
 /**
@@ -312,11 +312,17 @@ class CompositeTemplateExpression(
  * Helper class for managing script engine initialization and context setup
  */
 private class ScriptEngineHelper {
-    private val engine: ScriptEngine by lazy { ScriptEngineManager().getEngineByName("groovy") }
+    private val engine: ScriptEngine? by lazy {
+        ScriptEngineResolver.findEngine("groovy", javaClass.classLoader)
+    }
 
     private val logger by lazyBean<Logger>()
 
     fun eval(script: String, context: TemplateContext): Any? {
+        val scriptEngine = engine ?: run {
+            logger.error("unsupported script type:groovy,script:$script")
+            return null
+        }
         val simpleScriptContext = SimpleScriptContext()
 
         // Setting script context attributes based on the provided context.
@@ -374,7 +380,7 @@ private class ScriptEngineHelper {
         )
 
         return try {
-            engine.eval(script, simpleScriptContext)
+            scriptEngine.eval(script, simpleScriptContext)
         } catch (e: Exception) {
             logger.traceError("failed eval script: $script", e)
             null

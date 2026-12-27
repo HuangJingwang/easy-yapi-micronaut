@@ -25,7 +25,7 @@ internal class CommonSettingsHelperTest : SettingsHelperTest() {
 
     @Test
     fun testLogLevel() {
-        for (level in VerbosityLevel.entries) {
+        for (level in VerbosityLevel.values()) {
             settings.logLevel = level.level
             assertEquals(level.level, commonSettingsHelper.logLevel())
         }
@@ -38,7 +38,7 @@ internal class CommonSettingsHelperTest : SettingsHelperTest() {
         settings.logLevel = VerbosityLevel.VERBOSE.level
         assertEquals(VerbosityLevel.VERBOSE, commonSettingsHelper.currentLogLevel())
 
-        for (level in VerbosityLevel.entries) {
+        for (level in VerbosityLevel.values()) {
             settings.logLevel = level.level
             assertEquals(level, commonSettingsHelper.currentLogLevel())
         }
@@ -46,7 +46,7 @@ internal class CommonSettingsHelperTest : SettingsHelperTest() {
     
     @Test
     fun testLoggerConsoleType() {
-        for (consoleType in LoggerConsoleType.entries) {
+        for (consoleType in LoggerConsoleType.values()) {
             settings.loggerConsoleType = consoleType.name
             assertEquals(consoleType, commonSettingsHelper.loggerConsoleType())
         }
